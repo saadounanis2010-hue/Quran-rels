@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بومة الليل — نصوص قرآنية عمودية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>بومة الليل</h1><p>نص قرآني عمودي 9:16 على أسود نقي، جاهز للمونتاج</p></header>
+<main>
+  <section class="panel" aria-label="الإعدادات">
+    <div class="row"><select id="surah" aria-label="السورة"></select></div>
+    <div class="row"><label>من آية <input id="from" type="number" min="1" value="1"></label><label>إلى آية <input id="to" type="number" min="1" value="3"></label></div>
+    <div class="row"><select id="reciter" aria-label="القارئ"></select><button id="addRec" type="button" aria-label="إضافة قارئ">＋</button></div>
+    <div class="row"><select id="font" aria-label="الخط"></select></div>
+    <div class="row"><label><input type="checkbox" id="audio" checked> مع صوت</label><label><input type="checkbox" id="num" checked> رقم الآية</label><label><input type="checkbox" id="loop"> تكرار</label></div>
+    <div class="row"><label>لون النص <input type="color" id="c1" value="#ffffff"></label><label>لون الكنس <input type="color" id="c2" value="#dc143c"></label></div>
+    <div class="row" id="pre"></div>
+    <div id="ranges"></div>
+    <div class="row"><select id="presets" aria-label="القوالب"></select><button id="savePre" type="button">حفظ القالب</button></div>
+    <div class="row"><button id="play" class="pri" type="button">تشغيل</button><button id="exp" class="pri" type="button">تصدير الفيديو</button></div>
+  </section>
+  <section class="scene">
+    <div class="stage" id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
+    <progress id="bar" max="1" value="0"></progress>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
