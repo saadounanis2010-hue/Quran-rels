@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<title>بُومة — استوديو مقاطع الآيات والأحاديث والنصائح</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 8l14 12h16L54 8v30c0 13-10 20-22 20S10 51 10 38z' fill='%2314141a'/%3E%3Ccircle cx='23' cy='33' r='8' fill='%23e11d48'/%3E%3Ccircle cx='41' cy='33' r='8' fill='%23e11d48'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 8l14 12h16L54 8v30c0 13-10 20-22 20S10 51 10 38z" fill="#14141a" stroke="#ffffff30" stroke-width="1.5"/><circle cx="23" cy="33" r="8" fill="#e11d48"/><circle cx="41" cy="33" r="8" fill="#e11d48"/><circle cx="23" cy="33" r="3.2" fill="#000"/><circle cx="41" cy="33" r="3.2" fill="#000"/><path d="M32 38l-4 8 4 4 4-4z" fill="#d6b25e"/></svg>
+  <div><h1>بُومة</h1><p>استوديو مقاطع الآيات والأحاديث والنصائح</p></div>
+</header>
+<main>
+  <section class="stagecol">
+    <div class="stage" id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
+    <div class="meter"><progress id="bar" max="1" value="0"></progress><span id="fmtTag"></span></div>
+    <p id="msg" role="status"></p>
+  </section>
+  <section class="ctl">
+    <nav class="tabs">
+      <button class="on" data-t="c" type="button">📖 المحتوى</button><button data-t="a" type="button">🎧 الصوت</button><button data-t="l" type="button">🎨 المظهر</button><button data-t="f" type="button">✨ التأثيرات</button><button data-t="e" type="button">📤 التصدير</button>
+    </nav>
+    <div class="panel" data-t="c">
+      <div class="seg" id="mode"><button data-m="q" class="on" type="button">القرآن</button><button data-m="h" type="button">الأحاديث</button><button data-m="n" type="button">النصائح</button></div>
+      <div class="grid2" data-for="q"><select id="surah" aria-label="السورة"></select><label>من آية<input id="from" type="number" min="1" value="1"></label><label>إلى آية<input id="to" type="number" min="1" value="3"></label></div>
+      <div class="grid2" data-for="h" hidden><select id="book" aria-label="الكتاب"></select><label>رقم الحديث<input id="hn" type="number" min="1" value="1"></label><button id="getH" type="button" class="ghost">جلب الحديث</button></div>
+      <select id="advice" data-for="n" hidden aria-label="نصائح جاهزة"></select>
+      <textarea id="text" data-for="hn" rows="5" hidden placeholder="النص يظهر هنا، ويمكنك تعديله أو لصق نصك"></textarea>
+      <label class="sw" data-for="q"><input type="checkbox" id="num" checked><i></i>إظهار رقم الآية</label>
+    </div>
+    <div class="panel" data-t="a" hidden>
+      <label class="sw"><input type="checkbox" id="audio" checked><i></i>تشغيل الصوت</label>
+      <div class="row" data-for="q"><select id="reciter" aria-label="القارئ"></select><button id="addRec" type="button" class="ghost">＋ قارئ</button></div>
+      <label data-for="hn" hidden>صوتك الخاص (mp3 أو m4a)<input id="up" type="file" accept="audio/*"></label>
+      <p class="hint">بدون صوت: يتحرك النص حسب «ثوانٍ لكل شاشة نصية» في تبويب التأثيرات.</p>
+    </div>
+    <div class="panel" data-t="l" hidden>
+      <label>الخط<select id="font"></select></label>
+      <div class="chips" id="themes"></div>
+      <div class="grid2"><label>لون النص<input type="color" id="c1"></label><label>لون الكنس<input type="color" id="c2"></label></div>
+      <div class="rg" id="look-r"></div>
+      <label>الخلفية<select id="bg"></select></label>
+      <label>التوقيع أو اسم حسابك (اختياري)<input type="text" id="sig" placeholder="@حسابك"></label>
+      <label class="sw"><input type="checkbox" id="src" checked><i></i>إظهار المصدر أعلى المقطع</label>
+    </div>
+    <div class="panel" data-t="f" hidden>
+      <div class="rg" id="fx-r"></div>
+      <label class="sw"><input type="checkbox" id="loop"><i></i>تكرار المعاينة</label>
+    </div>
+    <div class="panel" data-t="e" hidden>
+      <label>المنصة والمقاس<select id="fmt"></select></label>
+      <label>الجودة<select id="q"></select></label>
+      <p class="hint">• اضغط «تصدير الفيديو» بالأسفل وابقَ في الصفحة حتى ينتهي.<br>• إن تقطّع المقطع اختر جودة 720p.<br>• للمونتاج: اترك الخلفية «أسود نقي» وادمجه بوضع Screen.</p>
+    </div>
+  </section>
+</main>
+<div class="dock"><button id="play" class="pri" type="button">تشغيل</button><button id="exp" class="gold" type="button">تصدير الفيديو</button></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
